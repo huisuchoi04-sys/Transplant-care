@@ -54,12 +54,12 @@ PHASES = [(0, 90, "이식 후 3개월까지", "면역력이 가장 낮은 시기
 RULES10 = ["약은 약속한 시간에 복용한다.", "이식 후 최소 3개월까지는 외출 시 마스크를 착용한다.", "38.3도 이상의 열이 나면 응급실에 방문한다.", "적당한 운동을 한다.",
            "규칙적인 식사와 충분한 수분섭취를 한다.", "염색, 파마, 치과진료 전에 반드시 의료진과 상의한다.", "애완동물 키우기 및 화분가꾸기 등은 하지 않는다.",
            "음주와 흡연은 피한다.", "자몽 및 자몽 주스는 절대 먹지 않는다.", "인삼과 같은 건강보조식품을 먹지 않는다."]
-FOOD = [(["자몽"], "er", "드시면 안 돼요", "면역억제제(타크로리무스) 농도를 올립니다. 허가사항에도 '피할 것'으로 적혀 있어요. (FDA 허가사항)"),
-        (["진통제", "소염", "이부프로펜", "나프록센", "부루펜", "감기약"], "call", "먹기 전에 이식센터에 물어보세요", "소염진통제는 이식 신장에 부담을 줄 수 있어 피하도록 권고됩니다. (Jeong 2021)"),
-        (["인삼", "홍삼", "건강보조", "영양제", "한약", "즙"], "call", "먹기 전에 이식센터에 물어보세요", "이식센터 생활수칙에서 먹지 않도록 안내합니다. (국내 센터 10계명)"),
-        (["백신", "예방접종"], "call", "맞기 전에 이식센터에 물어보세요", "면역억제제 복용 중에는 생백신을 피해야 합니다. (FDA 허가사항)"),
-        (["술", "음주", "맥주", "소주", "담배"], "warn", "피해 주세요", "음주와 흡연은 피하는 것이 생활수칙입니다. (국내 센터 10계명)"),
-        (["염색", "파마", "치과"], "call", "하기 전에 의료진과 상의하세요", "감염 위험 때문에 미리 알리도록 안내합니다. (국내 센터 10계명)")]
+FOOD = [(["자몽"], "er", "드시면 안 돼요", "면역억제제(타크로리무스) 농도를 올립니다. 약 설명서에도 '피할 것'으로 적혀 있어요."),
+        (["진통제", "소염", "이부프로펜", "나프록센", "부루펜", "감기약"], "call", "먹기 전에 이식센터에 물어보세요", "소염진통제는 이식 신장에 부담을 줄 수 있어 피하도록 권고됩니다."),
+        (["인삼", "홍삼", "건강보조", "영양제", "한약", "즙"], "call", "먹기 전에 이식센터에 물어보세요", "이식센터 생활수칙에서 먹지 않도록 안내합니다."),
+        (["백신", "예방접종"], "call", "맞기 전에 이식센터에 물어보세요", "면역억제제 복용 중에는 생백신을 피해야 합니다."),
+        (["술", "음주", "맥주", "소주", "담배"], "warn", "피해 주세요", "음주와 흡연은 피하는 것이 생활수칙입니다."),
+        (["염색", "파마", "치과"], "call", "하기 전에 의료진과 상의하세요", "감염 위험 때문에 미리 알리도록 안내합니다.")]
 GUIDE = {
     "kidney": {"feat": [("거부반응을 몸으로 잘 못 느껴요", "신장 거부반응은 증상보다 크레아티닌 상승이나 소변량·체중 변화로 먼저 드러나는 경우가 많아요. 그래서 매일 숫자를 재요.", "[10][11]"),
                         ("BK 바이러스는 신장이식만의 문제예요", "BK 바이러스 신병증은 이식 신장을 일찍 잃게 만들 수 있어요. 국제 지침은 9개월까지 매달, 이후 2년까지 3개월마다 혈액검사를 권고해요.", "[35]"),
@@ -74,7 +74,7 @@ GUIDE = {
                        (180, 365, "담도 협착·거부반응: 황달·변 색 확인", "[16][33]"), (365, 10 ** 9, "B형간염·간암 재발 추적, 복약 지속", "[24][34]")],
               "checks": [("AFP·CT/MRI (간암 이식 시)", "6~12개월마다", "[24]"), ("B형간염 바이러스 검사 (B형간염 이식 시)", "센터 일정에 따름", "[34]")]},
     "heart": {"feat": [("이식 심장은 신경이 끊겨 있어요", "안정 시 맥박이 90~110회로 원래 빠르고, 운동을 시작해도 맥박이 천천히 올라가고 천천히 내려와요. 그래서 맥박만으로 운동 강도를 판단하기 어려워요.", "[29]"),
-                       ("가슴 통증 없이 오는 혈관병(CAV)", "이식 후 1년 8%, 5년 30%, 10년 50%에서 생기고 1년 이후 사망의 주요 원인이에요. 흉통이 없을 수 있어서 숨참·피로가 신호가 될 수 있고, 매년 혈관 검사를 받아요.", "[30][39]"),
+                       ("가슴 통증 없이 오는 혈관병(CAV)", "이식 후 5년에 약 30%, 10년에 약 50%에서 생겨요. 흉통이 없을 수 있어서 숨참·피로가 신호가 될 수 있고, 매년 혈관 검사를 받아요.", "[30][39]"),
                        ("거부반응은 첫 1년에 가장 많아요", "숨참·부종·체중 증가·맥박 변화를 매일 확인하세요.", "[13][27]")],
               "risk": [(0, 30, "수술 관련 감염, 이식 심장 기능 회복기", "[36]"), (30, 180, "급성 거부반응·기회감염 최다", "[36]"),
                        (180, 365, "거부반응 위험 지속", "[13]"), (365, 10 ** 9, "흉통 없는 혈관병(CAV)·암, 매년 혈관 검사", "[30][39]")],
@@ -192,8 +192,7 @@ def reason_table(e):
     if not e["items"]:
         return
     st.markdown("**판정 이유** · 가장 높은 단계가 최종 판정")
-    df = pd.DataFrame([{"항목": x["name"], "내 값": x["val"], "기준": x["rule"], "판정": LV_ICON[x["lv"]] + " " + ("보류" if x["lv"] == "hold" else LVT[x["lv"]]),
-                        "근거": src_text(x["src"])} for x in e["items"]])
+    df = pd.DataFrame([{"항목": x["name"], "내 값": x["val"], "기준": x["rule"], "판정": LV_ICON[x["lv"]] + " " + ("보류" if x["lv"] == "hold" else LVT[x["lv"]])} for x in e["items"]])
     st.table(df.set_index("항목"))
 
 
@@ -269,7 +268,7 @@ def page_home():
         st.info(f"**센터 답변 도착** · {m['reply']}  \n(내 질문: {m['text']})")
     verdict_box(e)
     for lv, txt, src, _ in alerts():
-        (st.warning if lv in ("call", "warn") else st.info)(f"{txt}  \n근거: {src_text(src)}")
+        (st.warning if lv in ("call", "warn") else st.info)(txt)
     st.subheader("오늘 할 일")
     rec = t in S["records"]
     rd = now().weekday() in p[5]
@@ -285,7 +284,7 @@ def page_home():
     st.subheader(f"{p[2]} · {day_no()}일째")
     st.write(p[3])
     if risk:
-        st.write(f"**{ORG[S['organ']]['ko']}이식 이 시기 주의:** {risk[2]} _({src_text(risk[3])})_")
+        st.write(f"**{ORG[S['organ']]['ko']}이식 이 시기 주의:** {risk[2]}")
     st.subheader("먹어도 될까요?")
     food_answer(st.text_input("음식·약 이름", placeholder="자몽, 진통제, 홍삼…", label_visibility="collapsed"))
 
@@ -366,7 +365,6 @@ def page_meds():
     week = [add_d(t, i - 6) for i in range(7)]
     ad = [adherence(d) for d in week]
     st.dataframe(pd.DataFrame([{md(d): ("-" if a is None else f"{round(a * 100)}%") for d, a in zip(week, ad)}]), hide_index=True, width="stretch")
-    st.caption("복약 불이행 환자는 이식 장기를 잃을 위험이 약 7배 높았어요 (Butler 2004).")
     st.subheader("복용 중인 약")
     for i, m in enumerate(S["meds"]):
         c1, c2 = st.columns([4, 1])
@@ -391,12 +389,12 @@ def page_labs():
     o, t = ORG[S["organ"]], today()
     st.header("검사")
     for lv, txt, src, _ in alerts():
-        (st.warning if lv in ("call", "warn") else st.info)(f"{txt}  \n근거: {src_text(src)}")
+        (st.warning if lv in ("call", "warn") else st.info)(txt)
     nl = st.date_input("다음 혈중농도 검사일", value=datetime.fromisoformat(S["nextLab"]).date() if S["nextLab"] else None)
     if nl and nl.isoformat() != S["nextLab"]:
         S["nextLab"] = nl.isoformat()
         st.rerun()
-    st.caption("타크로리무스는 약 먹기 직전 농도(C0)로 용량을 정해요. 검사 당일 아침 약은 채혈을 마친 뒤 드세요. (KDIGO 2009)")
+    st.caption("검사 당일 아침 면역억제제는 채혈을 마친 뒤 드세요.")
     with st.form("lab", clear_on_submit=True):
         c1, c2, c3 = st.columns(3)
         k = c1.selectbox("항목", [x[0] for x in o["labs"]], format_func=lambda x: next(l[1] for l in o["labs"] if l[0] == x))
@@ -417,7 +415,7 @@ def page_labs():
     if cd:
         st.subheader(f"{o['ko']}이식 정기검사")
         for c in cd:
-            v = st.date_input(f"{c['name']} 마지막 검사일 · 권고 주기 {c['every']}일 ({src_text(c['src'])})",
+            v = st.date_input(f"{c['name']} 마지막 검사일 · {c['every']}일마다",
                               value=datetime.fromisoformat(c["last"]).date() if c["last"] else None, max_value=now().date(), key="chk" + c["k"])
             if v and v.isoformat() != c["last"]:
                 S["lastCheck"][c["k"]] = v.isoformat()
@@ -437,22 +435,22 @@ def page_guide():
     st.header(f"{ORG[o]['ko']}이식 가이드")
     st.subheader("이런 점이 달라요")
     for h, body, src in G["feat"]:
-        st.markdown(f"**{h}**  \n{body}  \n_근거: {src_text(src)}_")
+        st.markdown(f"**{h}**  \n{body}")
     st.subheader("시기별로 조심할 것")
     for a, b, txt, src in G["risk"]:
         label = "첫 1개월" if a == 0 else (f"{a // 30}개월 이후" if b >= 10 ** 9 else f"{a // 30}~{b // 30}개월")
-        st.markdown(("👉 " if a <= d < b else "") + f"**{label}** · {txt} _({src_text(src)})_")
+        st.markdown(("👉 " if a <= d < b else "") + f"**{label}** · {txt}")
     st.subheader("이럴 땐 이렇게")
-    st.dataframe(pd.DataFrame([{"증상": x[1], "할 일": LV_ICON[x[2]] + " " + LVT[x[2]], "이유": x[3], "근거": src_text(x[4])} for x in SX.get(o, []) + SX["common"]]),
+    st.dataframe(pd.DataFrame([{"증상": x[1], "할 일": LV_ICON[x[2]] + " " + LVT[x[2]], "이유": x[3]} for x in SX.get(o, []) + SX["common"]]),
                  hide_index=True, width="stretch")
     st.subheader("정기검사")
     for n, every, src in G["checks"]:
-        st.markdown(f"- **{n}** · {every} _({src_text(src)})_")
+        st.markdown(f"- **{n}** · {every}")
     st.subheader("시기별 안내")
     for a, b, title, body, freq, _ in PHASES:
         st.markdown(("👉 " if a <= d < b else "") + f"**{title}** · {body} _(기록: {freq})_")
-    st.caption("기록 빈도는 임상 기준이 아니라 일정이라 센터가 정해요(앱 기본값은 예시).")
-    with st.expander("이식환자 10계명 (국내 이식센터 환자교육자료)"):
+    st.caption("기록 횟수는 다니는 이식센터의 안내가 우선이에요.")
+    with st.expander("이식환자 10계명"):
         for i, r in enumerate(RULES10, 1):
             st.write(f"{i}. {r}")
 
@@ -504,36 +502,33 @@ def page_summary():
 def page_basis():
     o = S["organ"]
     T, K, H, Lg = CFG["temp"], CFG["kidney"], CFG["heart"], CFG["lung"]
-    st.header(f"판정 근거 ({ORG[o]['ko']}이식)")
-    st.caption("판정은 생성형 AI가 아니라 아래 규칙으로 계산해요. 같은 기록이면 항상 같은 결과가 나와요.")
-    rows = [("공통", "체온", f"{T['er']}℃↑ 응급실 · {T['call']}℃↑ 연락", "국내 센터 10계명 · Cleveland Clinic · OHSU"), ("공통", "면역억제제 체크 누락", "주의", "Butler 2004 · Pinsky 2009")]
+    st.header(f"판정 기준 ({ORG[o]['ko']}이식)")
+    st.caption("기록을 아래 기준으로 판정해요. 다니는 이식센터의 안내와 다르면 센터 안내를 따르세요.")
+    rows = [("공통", "체온", f"{T['er']}℃ 이상 응급실 · {T['call']}℃ 이상 연락"), ("공통", "면역억제제 복용 체크 누락", "주의")]
     if o == "kidney":
-        rows += [("신장", "체중", f"하루 +{K['w1Call']}kg · 2일 연속 +{K['w2Each']} · 7일 +{K['w7Call']} → 연락", "Johns Hopkins · UC Davis · Dartmouth"),
-                 ("신장", "혈압", f"{K['sbpCall']}/{K['dbpCall']}↑ 연락 · {K['sbpWarn']}/{K['dbpWarn']}↑ 주의", "KDIGO 2021 · Emory")]
+        rows += [("신장", "체중", f"하루 +{K['w1Call']}kg · 2일 연속 +{K['w2Each']}kg · 7일 +{K['w7Call']}kg 중 하나 → 연락"),
+                 ("신장", "혈압", f"{K['sbpCall']}/{K['dbpCall']} 이상 연락 · {K['sbpWarn']}/{K['dbpWarn']} 이상 주의")]
     if o == "heart":
-        rows += [("심장", "안정 시 맥박", f"{H['hrLow']} 미만·{H['hrHigh']} 초과 → 연락 (90~110은 흔함)", "Cleveland Clinic · URMC · OpenAnesthesia"),
-                 ("심장", "체중", f"3일 연속 하루 +{H['w3Each']}kg 또는 7일 +{H['w7Call']}kg → 연락", "URMC"),
-                 ("심장", "혈압", f"{H['sbpCall']}/{H['dbpCall']} 초과·수축기 {H['sbpLow']} 미만 → 연락", "Cleveland Clinic")]
+        rows += [("심장", "안정 시 맥박", f"{H['hrLow']} 미만 또는 {H['hrHigh']} 초과 → 연락 (이식 심장은 90~110이 흔해요)"),
+                 ("심장", "체중", f"3일 연속 하루 +{H['w3Each']}kg 또는 7일 +{H['w7Call']}kg → 연락"),
+                 ("심장", "혈압", f"{H['sbpCall']}/{H['dbpCall']} 초과 또는 수축기 {H['sbpLow']} 미만 → 연락")]
     if o == "lung":
-        rows.append(("폐", "가정 FEV1", f"기준선(앞선 7회 평균) 대비 {int(Lg['fevCall'] * 100)}%↓ → 연락", "UW Medicine · Bjortuft 1993 · ISHLT"))
+        rows.append(("폐", "가정 폐활량(FEV1)", f"평소(최근 7회 평균)보다 {int(Lg['fevCall'] * 100)}% 이상 감소 → 연락"))
     for x in symptoms(o):
-        rows.append(("공통" if x in SX["common"] else ORG[o]["ko"], x[1], LVT[x[2]], src_text(x[4])))
-    rows += [("검사", "타크로리무스 C0", "센터 목표 범위 밖 → 연락", "KDIGO 2009 · FDA 허가사항"),
-             ("검사", "타크로리무스 변동(최근 3~5회 표준편차)", f"{CFG['lab']['mlvi']} 이상 → 주의", "Christina 2014")]
+        rows.append(("공통" if x in SX["common"] else ORG[o]["ko"], x[1], LVT[x[2]]))
+    rows += [("검사", "타크로리무스 농도", "센터 목표 범위 밖 → 연락"), ("검사", "타크로리무스 농도 변동", "최근 결과들의 차이가 크면 → 주의")]
     if o == "kidney":
-        rows.append(("검사", "크레아티닌", f"직전 {CFG['lab']['crN']}회 평균보다 {int(CFG['lab']['crRise'] * 100)}%↑ → 연락", "KDIGO 2009 · 이식 임상시험 기준"))
+        rows.append(("검사", "크레아티닌", f"최근 {CFG['lab']['crN']}번 평균보다 {int(CFG['lab']['crRise'] * 100)}% 이상 상승 → 연락"))
     for c in check_due(o, S["lastCheck"], day_no(), today()):
-        rows.append(("정기검사", c["name"], f"{c['every']}일마다", src_text(c["src"])))
-    st.dataframe(pd.DataFrame(rows, columns=["구분", "항목", "기준", "근거"]), hide_index=True, width="stretch")
-    st.markdown("""**판정 원칙**
-- 항목별 단계 중 가장 높은 단계가 최종 판정
-- FEV1은 내 앞선 기록 평균(기준선)과 비교. 최근 14일 안에 3회 미만이면 '판정 보류'
-- 문헌에 수치 기준이 없는 항목(소변량 %, 평소 대비 맥박 등)은 앱이 값을 정하지 않음. 센터가 이식센터 화면에서 값을 넣으면 그때부터 판정
-- 결과는 진단이 아니라 '언제 누구에게 연락할지'에 대한 안내""")
+        rows.append(("정기검사", c["name"], f"{c['every']}일마다 알림"))
+    st.dataframe(pd.DataFrame(rows, columns=["구분", "항목", "기준"]), hide_index=True, width="stretch")
+    st.markdown("""- 여러 항목이 걸리면 가장 높은 단계로 알려 드려요.
+- 폐활량처럼 평소 값과 비교하는 항목은, 최근 2주 안에 기록이 3번 이상 쌓여야 판정해요. 그 전에는 '판정 보류'로 보여요.
+- 앱의 결과는 진단이 아니에요. 언제 누구에게 연락할지 알려 드리는 안내예요.""")
 
 
 def page_verify():
-    st.header("특수 상황 검증")
+    st.header("판정 검증 (개발용)")
     res = run_validation(today())
     n = sum(1 for *_, ok in res if ok)
     st.metric("기대 결과와 일치", f"{n}/{len(res)}")
@@ -681,7 +676,6 @@ def page_center():
     tabs = st.tabs([f"{q[1]} {sum(1 for _, i in opn if i['tab'] == q[0])}" for q in QTAB])
     for tab, (code, label, why) in zip(tabs, QTAB):
         with tab:
-            st.caption("왜 필요한가: " + why)
             lst = sorted([(p, i) for p, i in opn if i["tab"] == code], key=lambda x: (-RANK[x[1]["lv"]], -x[0]["lastRec"] if code == "drop" else 0))
             if not lst:
                 st.caption("대기 중인 항목이 없어요.")
@@ -719,7 +713,7 @@ def page_center():
         if S["orders"]:
             st.caption("보낸 지시: " + " · ".join(f"{o['text']} ({'환자 확인 ' + o['ack'] if o['ack'] else '미확인'})" for o in S["orders"]))
     st.subheader("센터 설정값")
-    st.caption("문헌에 수치 기준이 없는 항목은 센터가 정해요. 0이나 빈칸이면 앱은 기록만 하고 판정하지 않아요.")
+    st.caption("센터가 정하는 기준값이에요. 0이나 빈칸이면 그 항목은 기록만 하고 판정하지 않아요.")
     cols = st.columns(2)
     for n, (k, label, unit, organ) in enumerate(CENTER_KEYS):
         v = cols[n % 2].number_input(label + ("" if organ == "all" else f" ({ORG[organ]['ko']})"), value=S["cfg"].get(k), step=1.0, key="cfg" + k)
@@ -747,7 +741,7 @@ if not S["onboarded"]:
 else:
     nt = len([o for o in S["orders"] if not o["ack"]]) + len([m for m in S["msgs"] if m.get("reply") and not m.get("seen")])
     pages = {"홈": page_home, "기록": page_record, "복약": page_meds, "검사": page_labs, f"{ORG[S['organ']]['ko']}이식 가이드": page_guide,
-             "센터에 질문": page_ask, "외래 전 요약": page_summary, "판정 근거": page_basis, "특수 상황 검증": page_verify, "기록 관리·내 정보": page_data,
+             "센터에 질문": page_ask, "외래 전 요약": page_summary, "판정 기준": page_basis, "기록 관리·내 정보": page_data, "판정 검증 (개발용)": page_verify,
              "─ 이식센터 화면 (코디네이터)": page_center}
     st.sidebar.title("이식케어")
     st.sidebar.caption(f"{S['name'] or '나'} · {ORG[S['organ']]['ko']}이식 {day_no()}일째")

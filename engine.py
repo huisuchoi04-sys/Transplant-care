@@ -39,16 +39,16 @@ ACT = {
 # 증상: (키, 이름, 단계, 이유, 근거)
 SX = {
     "common": [
-        ("diarrhea", "설사·구토", "call", "설사 중 면역억제제 농도 상승", "[22]"),
-        ("emerg", "흉통·실신·심한 호흡곤란", "er", "응급 상황 목록", "[25]"),
+        ("diarrhea", "설사·구토", "call", "설사하면 면역억제제 농도가 올라갈 수 있음", "[22]"),
+        ("emerg", "흉통·실신·심한 호흡곤란", "er", "응급 상황", "[25]"),
         ("thirst", "심한 갈증·소변이 잦음", "warn", "이식 후 당뇨 신호 (10~40%에서 발생)", "[38]"),
         ("skin", "낫지 않는 상처·새로 생기거나 변하는 점", "warn", "면역억제제로 피부암 위험 증가", "[37]"),
     ],
     "kidney": [
         ("pain", "이식 부위 통증·압통", "call", "거부반응 신호", "[10][11]"),
         ("dysuria", "소변 볼 때 타는 느낌", "call", "감염 신호", "[11]"),
-        ("oliguria", "소변량이 평소보다 눈에 띄게 줄었음", "call", "거부반응 의심 기준 (설명 안 되는 소변량 감소)", "[10][11][40]"),
-        ("hematuria", "소변이 붉음(혈뇨)", "call", "BK 바이러스·거부반응 의심 시 조직검사 기준", "[35]"),
+        ("oliguria", "소변량이 평소보다 눈에 띄게 줄었음", "call", "이식 신장 기능 저하 신호", "[10][11][40]"),
+        ("hematuria", "소변이 붉음(혈뇨)", "call", "감염·거부반응 신호", "[35]"),
     ],
     "liver": [
         ("jaundice", "눈·피부가 노래짐", "call", "간이식 거부반응·담도 합병증 신호", "[16][33]"),
@@ -59,13 +59,13 @@ SX = {
     ],
     "heart": [
         ("dyspnea", "평소보다 숨참", "call", "심장이식 거부반응 신호", "[13][27]"),
-        ("exert", "움직일 때 숨참·심한 피로 (가슴 통증 없어도)", "call", "이식 심장은 신경이 끊겨 혈관병(CAV)이 흉통 없이 올 수 있음", "[30]"),
+        ("exert", "움직일 때 숨참·심한 피로 (가슴 통증 없어도)", "call", "이식 심장은 가슴 통증 없이 혈관 문제가 올 수 있음", "[30]"),
         ("edema", "다리 부종", "warn", "심장이식 거부반응 신호", "[27]"),
     ],
     "lung": [
         ("cough", "기침·가래 증가", "call", "폐이식 연락 기준", "[15]"),
         ("dyspnea", "평소보다 숨참", "call", "폐이식 연락 기준", "[15]"),
-        ("reflux", "신물·역류·식후 기침", "warn", "역류·흡인이 만성 거부반응 위험과 연관", "[32]"),
+        ("reflux", "신물·역류·식후 기침", "warn", "역류가 이식 폐를 상하게 할 수 있음", "[32]"),
     ],
 }
 
@@ -158,7 +158,7 @@ def evaluate(organ, R, d, missed=None, center=None):
         if organ == "kidney":
             C = CFG["kidney"]
             if d1 is None and d7 is None:
-                add("체중 변화", f"{w}kg", "어제·7일 전 기록이 있어야 비교", "hold", "[10][11][28]")
+                add("체중 변화", f"{w}kg", "어제나 일주일 전 기록이 있어야 비교", "hold", "[10][11][28]")
             else:
                 hit = (d1 is not None and d1 >= C["w1Call"]) or \
                       (d1 is not None and dp is not None and d1 >= C["w2Each"] and dp >= C["w2Each"]) or \
@@ -169,21 +169,21 @@ def evaluate(organ, R, d, missed=None, center=None):
             C = CFG["heart"]
             g3 = [d1, dp, r1(y2 - y3) if y2 is not None and y3 is not None else None]
             if d1 is None and d7 is None:
-                add("체중 변화", f"{w}kg", "어제·7일 전 기록이 있어야 비교", "hold", "[14]")
+                add("체중 변화", f"{w}kg", "어제나 일주일 전 기록이 있어야 비교", "hold", "[14]")
             else:
                 hit = all(g is not None and g >= C["w3Each"] for g in g3) or (d7 is not None and d7 >= C["w7Call"])
                 add("체중 변화", val, f"3일 연속 하루 +{C['w3Each']} 또는 7일 +{C['w7Call']} → 연락", "call" if hit else "ok", "[14]")
         elif organ == "liver":
-            add("체중", val, "간이식은 체중 수치 기준 근거 없음 → 기록만 (부종은 증상으로 판정)", "ok", "[16]")
+            add("체중", val, "기록만 (부종은 증상으로 확인)", "ok", "[16]")
 
     if r.get("urine") is not None:
         b = baseline(R, d, "urine", 5)
         q = r["urine"] / b if b else None
         val = f"{r['urine']}mL" + (f" (평소 {round(b)}의 {round(q * 100)}%)" if b else "")
         if CC.get("urineRatio") is None:
-            add("소변량", val, "수치 기준 근거 없음 → 기록만. '소변이 눈에 띄게 줄었음' 증상으로 판정", "ok", "[10][11]")
+            add("소변량", val, "기록만 (눈에 띄게 줄면 증상에 체크)", "ok", "[10][11]")
         elif b is None:
-            add("소변량", val, "평소 값 계산에 앞선 기록 3회 필요", "hold", "센터 설정")
+            add("소변량", val, "평소 값을 계산하려면 기록이 3번 더 필요", "hold", "센터 설정")
         else:
             add("소변량", val, f"평소의 {CC['urineRatio']}% 이하 → 연락", "call" if q * 100 <= CC["urineRatio"] else "ok", "센터 설정")
 
@@ -207,7 +207,7 @@ def evaluate(organ, R, d, missed=None, center=None):
         if CC.get("hrRise") is not None:
             b = baseline(R, d, "hr", 5)
             if b is None:
-                add("평소 대비 맥박", f"{h}회", "평소 값 계산에 앞선 기록 3회 필요", "hold", "센터 설정")
+                add("평소 대비 맥박", f"{h}회", "평소 값을 계산하려면 기록이 3번 더 필요", "hold", "센터 설정")
             else:
                 add("평소 대비 맥박", f"{h}회 (평소 {round(b)} · {sg(h - b, 0)})", f"평소보다 {CC['hrRise']}회 이상 빠름 → 주의",
                     "warn" if h - b >= CC["hrRise"] else "ok", "센터 설정")
@@ -215,14 +215,14 @@ def evaluate(organ, R, d, missed=None, center=None):
     if r.get("fev1") is not None:
         C, b = CFG["lung"], baseline(R, d, "fev1", 7)
         if b is None:
-            add("가정 FEV1", f"{r['fev1']}L", "기준선 계산에 앞선 기록 3회 필요", "hold", "[15][20]")
+            add("가정 FEV1", f"{r['fev1']}L", "평소 값을 계산하려면 기록이 3번 더 필요", "hold", "[15][20]")
         else:
             drop = 1 - r["fev1"] / b
             fw = CC.get("fevWarn")
             lv = "call" if drop >= C["fevCall"] else ("warn" if fw is not None and drop * 100 >= fw else "ok")
-            rule = f"기준선(앞선 7회 평균) 대비 {int(C['fevCall'] * 100)}%↓ 연락" + (f" · {fw}%↓ 주의(센터 설정)" if fw is not None else "") + \
-                   " (20%↓가 3주 넘게 지속되면 만성 거부반응 진단 기준)"
-            add("가정 FEV1", f"{r['fev1']}L (기준선 {b:.2f} · {sg(-drop * 100, 0)}%)", rule, lv, "[15][20][31]")
+            rule = f"평소(최근 7회 평균)보다 {int(C['fevCall'] * 100)}%↓ 연락" + (f" · {fw}%↓ 주의(센터 설정)" if fw is not None else "") + \
+                   ""
+            add("가정 FEV1", f"{r['fev1']}L (평소 {b:.2f} · {sg(-drop * 100, 0)}%)", rule, lv, "[15][20][31]")
 
     for k, name, lv, why, src in symptoms(organ):
         if r.get(k):
@@ -255,7 +255,7 @@ def lab_alerts(organ, labs, target, last_check, day_no, today):
     if len(tac) >= 3:
         v = sd([x["v"] for x in tac[-5:]])
         if v >= CFG["lab"]["mlvi"]:
-            a.append(("warn", f"타크로리무스 농도 변동(표준편차) {v:.1f} — 2.0 이상은 거부반응·복약 불규칙과 관련. 복약 시간 점검", "[41]", "mlvi"))
+            a.append(("warn", "타크로리무스 농도 변동 큼 — 결과 사이 차이가 커요. 약 먹는 시간을 점검해 보세요", "[41]", "mlvi"))
     cr = L("cr")
     if len(cr) >= 2:
         n = cr[-1]["v"]
